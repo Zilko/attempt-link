@@ -1,5 +1,7 @@
 #include "Manager.hpp"
 
+#include <asp/fs/fs.hpp>
+
 Manager& Manager::get() {
     static Manager instance;
     return instance;
@@ -138,7 +140,7 @@ void Manager::addLostAttempts(GJGameLevel* level, int attempts) {
 int Manager::getLostAttempts(GJGameLevel* level) {
     auto path = Mod::get()->getSaveDir() / "attempts.json";
 
-    if (!std::filesystem::exists(path)) {
+    if (!asp::fs::exists(path)) {
         return 0;
     }
 

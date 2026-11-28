@@ -3,24 +3,25 @@
 
 #include <Geode/modify/LevelInfoLayer.hpp>
 #include <Geode/modify/EditLevelLayer.hpp>
-#include <Geode/modify/FLAlertLayer.hpp>
+#include <Geode/modify/LevelStatsInfoPopup.hpp>
 #include <Geode/modify/PlayLayer.hpp>
+#include <Geode/modify/TextArea.hpp>
 
 #include <Geode/ui/Button.hpp>
 
 $on_mod(Loaded) {
-    Manager::setHookEnabled("FLAlertLayer::init", false);
+    Manager::setHookEnabled("TextArea::create", false);
 }
 
-class $modify(FLAlertLayer) {
+class $modify(TextArea) {
     
-    bool init(FLAlertLayerProtocol* delegate, char const* title, gd::string desc, char const* btn1, char const* btn2, float width, bool scroll, float height, float textScale) {
-        std::string string = desc;
+    static TextArea* create(std::string p0, char const* p1, float p2, float p3, CCPoint p4, float p5, bool p6, int p7) {
+        std::string string = p0;
 
         auto pos = string.find("Total Attempts</c>: ");
 
         if (pos == std::string::npos) {
-            return FLAlertLayer::init(delegate, title, desc, btn1, btn2, width, scroll, height, textScale);
+            return TextArea::create(p0, p1, p2, p3, p4, p5, p6, p7);
         }
         
         pos += 20;
@@ -39,7 +40,7 @@ class $modify(FLAlertLayer) {
             : numToString(m.m_realAttempts)
         );
 
-        return FLAlertLayer::init(delegate, title, string, btn1, btn2, width, scroll, height, textScale);
+        return TextArea::create(string, p1, p2, p3, p4, p5, p6, p7);
     }
 
 };
@@ -71,11 +72,11 @@ class $modify(LevelInfoLayer) {
 
         m.m_realAttempts = Manager::getRealAttempts(m_level, set, false);
 
-        Manager::setHookEnabled("FLAlertLayer::init", true);
+        Manager::setHookEnabled("TextArea::create", true);
 
         LevelInfoLayer::onLevelInfo(sender);
 
-        Manager::setHookEnabled("FLAlertLayer::init", false);
+        Manager::setHookEnabled("TextArea::create", false);
     }
 
     bool init(GJGameLevel* p0, bool p1) {
@@ -134,11 +135,11 @@ class $modify(EditLevelLayer) {
 
         m.m_realAttempts = Manager::getRealAttempts(m_level, set, false);
 
-        Manager::setHookEnabled("FLAlertLayer::init", true);
+        Manager::setHookEnabled("TextArea::create", true);
 
         EditLevelLayer::onLevelInfo(sender);
 
-        Manager::setHookEnabled("FLAlertLayer::init", false);
+        Manager::setHookEnabled("TextArea::create", false);
     }
 
     bool init(GJGameLevel* p0) {
